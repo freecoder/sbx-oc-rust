@@ -23,6 +23,7 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     pandoc \
     imagemagick \
     libgtk-3-0t64 \
+    libpcap-dev \
     && /usr/bin/ln -sf /usr/bin/fdfind /usr/local/bin/fd \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
