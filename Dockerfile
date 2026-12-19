@@ -3,7 +3,6 @@ FROM docker/sandbox-templates:opencode
 USER root
 
 ### Ubuntu Packages ###
-# Excluded uv, go, node 22.x, curl as included in base image as of 12.2026
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     build-essential \
@@ -33,9 +32,6 @@ RUN npm install -g @colbymchenry/codegraph
 ### Playwright (global package) ###
 RUN npm install -g playwright@latest
 
-### Camofox Browser ###
-RUN npm install -g camofox-browser@latest
-
 
 WORKDIR /home/agent
 USER agent
@@ -51,9 +47,6 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && \
     /home/agent/.cargo/bin/rustup set default-host x86_64-unknown-linux-gnu && \
     /home/agent/.cargo/bin/cargo install --git https://github.com/rust-lang/mdBook.git mdbook
 
-### Semble ###
-RUN uv tool install semble
-
 ### Playwright (Chromium browser as agent) ###
 RUN npx playwright install --with-deps chromium
 
@@ -61,5 +54,4 @@ RUN npx playwright install --with-deps chromium
 ENV PATH="/home/agent/.local:$PATH"
 ENV PATH="/home/agent/.local/bin:$PATH"
 ENV PATH="/home/agent/.cargo/bin:$PATH"
-ENV NODE_PATH="/usr/local/share/npm-global/lib/node_modules"
 
